@@ -1,0 +1,54 @@
+# Projects shown on /projects/. Order is display order.
+- title: Global Government Health Expenditures
+  kind: Data notebook
+  url: https://www.kaggle.com/code/erictreacy/country-gov-t-public-healthcare
+  link_label: Visit the notebook
+  body: >-
+    Collecting, cleaning, and analyzing public health expenditure data from countries
+    around the world to uncover trends. Python handles the preprocessing and SQL the
+    querying, producing an interactive dataset that shows how nations allocate
+    resources to healthcare.
+
+- title: Beyond Use Date (BUD)
+  kind: Lab tool
+  url: https://bud.etreacy.me
+  body: >-
+    A calculator for the date or time after which a compounded sterile preparation (CSP)
+    or compounded nonsterile preparation (CNSP) may <em>not</em> be stored or transported,
+    counted from the date or time of compounding. I used it in my lab daily.
+
+- title: My Ruby Notes
+  kind: Study site
+  url: https://ruby.etreacy.me
+  body: >-
+    My <a href="/writing/2020/12/ruby/">goal for 2021</a>: study the Ruby programming
+    language. Examples, notes, and side projects live here.
+
+- title: Mimic.css
+  kind: CSS library
+  url: https://erictreacy.github.io/mimic.css
+  source: https://github.com/erictreacy/mimic.css
+  body: >-
+    A <s>cross-browser</s> tongue-in-cheek CSS animation library for chaff animation
+    in websites and web applications.
+
+- title: Music Fun
+  kind: React
+  url: https://music-fun.vercel.app/
+  body: >-
+    A just-for-fun <a href="https://react.dev/">React</a> work in progress: the ten albums
+    that shaped my youth and beyond, each linked to Spotify.
+
+- title: Vector Field
+  kind: Generative
+  url: https://vectorfield.etreacy.me
+  body: >-
+    An experiment recreating the Material Design graphics Google showed back when
+    <a href="https://p5js.org/">p5.js</a> was coming around.
+
+- title: Baby E's BBQ
+  kind: Web design
+  url: https://babyesbbq.com
+  body: >-
+    Web design and engineering for Baby E's BBQ, alongside graphic designer
+    <a href="http://www.ullerysmith.com/">Gene Ullery-Smith</a>, who created the logo.

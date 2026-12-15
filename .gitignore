@@ -1,0 +1,13 @@
+# Eleventy output
+_site/
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Python
+.venv/
+
+# OS
+.DS_Store
+Thumbs.db

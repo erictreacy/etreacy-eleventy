@@ -1,0 +1,25 @@
+---
+layout: page.njk
+---
+{{ content | safe }}
+{%- set current = library | currentlyReading %}
+{%- if current.length %}
+<h2 class="section-title">On the nightstand</h2>
+<div class="shelf">
+  {%- for book in current %}
+  <a class="book" href="{{ book.link }}">
+    <span class="book-cover"><img src="{{ book.image }}" alt="{{ book.alt }}" loading="lazy"></span>
+    <b>{{ book.title }}</b><small>{{ book.author }}</small>
+  </a>
+  {%- endfor %}
+</div>
+{%- endif %}
+<h2 class="section-title">Read &amp; recommended</h2>
+<div class="shelf">
+  {%- for book in library | readBooks %}
+  <a class="book" href="{{ book.link }}">
+    <span class="book-cover"><img src="{{ book.image }}" alt="{{ book.alt }}" loading="lazy"></span>
+    <b>{{ book.title }}</b><small>{{ book.author }}</small>
+  </a>
+  {%- endfor %}
+</div>

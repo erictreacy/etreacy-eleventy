@@ -1,0 +1,31 @@
+---
+title: Writing
+description: Essays, notes, and extemporaneous output
+layout: page.njk
+section: writing
+permalink: /writing/
+eleventyExcludeFromCollections: true
+---
+<div class="search">
+  <label for="post-search" class="visually-hidden">Search posts</label>
+  <input id="post-search" type="search" placeholder="Search by title or text…" autocomplete="off">
+</div>
+{%- set lastYear = "" %}
+<div class="archive" id="posts">
+{%- for post in collections.writing %}
+  {%- set y = post.date | year %}
+  {%- if y != lastYear %}
+  {%- if lastYear != "" %}</ol></section>{% endif %}
+  <section class="year-group"><h2 class="year">{{ y }}</h2><ol class="post-list">
+  {%- set lastYear = y %}
+  {%- endif %}
+    <li data-search="{{ (post.data.title ~ ' ' ~ (post.content | plain)) | lower }}">
+      <a href="{{ post.url }}">{{ post.data.title }}</a>
+      <time datetime="{{ post.date | isoDate }}">{{ post.date | longDate }}</time>
+      <p class="snippet" hidden></p>
+    </li>
+{%- endfor %}
+{%- if lastYear != "" %}</ol></section>{% endif %}
+</div>
+<p class="no-results" hidden>No posts found.</p>
+<script src="/assets/js/search.js" defer></script>

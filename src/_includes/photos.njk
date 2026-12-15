@@ -1,0 +1,16 @@
+---
+layout: page.njk
+---
+{{ content | safe }}
+<div class="gallery">
+  {%- for photo in photos %}
+  <figure class="frame frame-{{ loop.index0 % 5 }}">
+    <a href="{{ photo.url }}"><img src="{{ photo.url }}" alt="{{ photo.alt }}" loading="lazy"></a>
+    <figcaption>
+      <b>{{ photo.caption }}</b>
+      {%- if photo.description %}<span>{{ photo.description }}</span>{% endif %}
+      <small>{{ photo.camera }}{% if photo.copyright %} · © {{ photo.copyright | replace("All Rights Reserved.", "") | replace("All Rights Reserved", "") | trim }}{% endif %}</small>
+    </figcaption>
+  </figure>
+  {%- endfor %}
+</div>
