@@ -36,4 +36,4 @@ makes no third-party requests. An RSS feed is built at `/feed.xml` and a sitemap
 
 ## Deploy
 
-`netlify.toml` builds with `npm run build` and publishes `_site/`.
+Both `vercel.json` and `netlify.toml` are included: each builds with `npm run build` and publishes `_site/`. On Vercel, import the repo at vercel.com/new; the settings are picked up automatically.
