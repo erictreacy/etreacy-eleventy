@@ -2,16 +2,9 @@
 layout: page.njk
 ---
 {{ content | safe }}
-<ul class="projects">
+<dl class="projects">
   {%- for p in projects %}
-  <li class="project project-{{ loop.index0 % 5 }}">
-    <span class="project-kind">{{ p.kind }}</span>
-    <h2><a href="{{ p.url }}">{{ p.title }}</a></h2>
-    <p>{{ p.body | safe }}</p>
-    <p class="project-links">
-      <a href="{{ p.url }}">{{ p.link_label or "Visit the site" }} →</a>
-      {%- if p.source %} <a href="{{ p.source }}">Source on GitHub →</a>{% endif %}
-    </p>
-  </li>
+  <dt><a href="{{ p.url }}">{{ p.title }}</a> <span class="muted">{{ p.kind | lower }}</span></dt>
+  <dd>{{ p.body | safe }}{% if p.source %} <a href="{{ p.source }}">Source</a>.{% endif %}</dd>
   {%- endfor %}
-</ul>
+</dl>

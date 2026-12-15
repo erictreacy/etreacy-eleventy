@@ -6,23 +6,20 @@
   {%- set pageTitle = site.title if page.url == "/" else (title ~ " · " ~ site.title) %}
   <title>{{ pageTitle }}</title>
   <meta name="description" content="{{ description or site.description }}">
-  <meta name="keywords" content="{{ site.keywords | join(', ') }}">
   <meta name="author" content="{{ site.author }}">
-  <meta name="theme-color" content="#f3ecdd">
+  <meta name="color-scheme" content="light dark">
   <link rel="canonical" href="{{ site.url }}{{ page.url }}">
   <meta property="og:title" content="{{ pageTitle }}">
   <meta property="og:description" content="{{ description or site.description }}">
-  <meta property="og:type" content="{{ 'article' if section == 'writing' and page.url != '/writing/' else 'website' }}">
   <meta property="og:url" content="{{ site.url }}{{ page.url }}">
   <meta property="og:site_name" content="{{ site.title }}">
-  <link rel="icon" href="/favicon/favicon.png" type="image/png">
+  <link rel="icon" href="/favicon/starburst.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="/favicon/favicon.png" type="image/png">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="{{ site.title }}">
-  <link rel="preload" href="/fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/eames.css">
+  <link rel="stylesheet" href="/assets/css/style.css">
 </head>
-<body class="section-{{ section or 'home' }}">
-  <a class="skip" href="#main">Skip to content</a>
+<body>
   {% include "partials/header.njk" %}
   <main id="main">
     {{ content | safe }}

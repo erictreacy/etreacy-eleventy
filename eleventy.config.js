@@ -1,8 +1,6 @@
 import yaml from "js-yaml";
 import { feedPlugin } from "@11ty/eleventy-plugin-rss";
 
-const FONTS = "node_modules/@fontsource";
-
 export default function (eleventyConfig) {
   // YAML data files (src/_data/*.yaml)
   eleventyConfig.addDataExtension("yaml,yml", (contents) => yaml.load(contents));
@@ -11,14 +9,6 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ static: "/" });
   eleventyConfig.addPassthroughCopy({ "src/assets": "/assets" });
 
-  // Self-hosted fonts (no third-party requests)
-  eleventyConfig.addPassthroughCopy({
-    [`${FONTS}-variable/jost/files/jost-latin-wght-normal.woff2`]: "/fonts/jost-latin-wght-normal.woff2",
-    [`${FONTS}-variable/jost/files/jost-latin-wght-italic.woff2`]: "/fonts/jost-latin-wght-italic.woff2",
-    [`${FONTS}/libre-baskerville/files/libre-baskerville-latin-400-normal.woff2`]: "/fonts/libre-baskerville-400.woff2",
-    [`${FONTS}/libre-baskerville/files/libre-baskerville-latin-400-italic.woff2`]: "/fonts/libre-baskerville-400-italic.woff2",
-    [`${FONTS}/libre-baskerville/files/libre-baskerville-latin-700-normal.woff2`]: "/fonts/libre-baskerville-700.woff2",
-  });
 
   // Writing collection, newest first
   eleventyConfig.addCollection("writing", (api) =>

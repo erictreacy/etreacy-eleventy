@@ -1,19 +1,16 @@
 ---
 layout: base.njk
 ---
-<article class="sheet post">
-  <header class="page-head">
-    <p class="kicker"><a href="/writing/">Writing</a></p>
-    <h1>{{ title }}</h1>
-    <p class="byline"><time datetime="{{ page.date | isoDate }}">{{ page.date | longDate }}</time> · by {{ site.author }}</p>
-  </header>
+<article>
+  <h1>{{ title }}</h1>
+  <p class="meta"><time datetime="{{ page.date | isoDate }}">{{ page.date | longDate }}</time></p>
   <div class="prose">
     {{ content | safe }}
   </div>
   {%- set prev = collections.writing | getNextCollectionItem(page) %}
   {%- set next = collections.writing | getPreviousCollectionItem(page) %}
   <nav class="pager" aria-label="More writing">
-    {% if prev %}<a class="pager-prev" href="{{ prev.url }}"><span>Older</span>{{ prev.data.title }}</a>{% else %}<span></span>{% endif %}
-    {% if next %}<a class="pager-next" href="{{ next.url }}"><span>Newer</span>{{ next.data.title }}</a>{% endif %}
+    {% if prev %}<a href="{{ prev.url }}">← {{ prev.data.title }}</a>{% else %}<span></span>{% endif %}
+    {% if next %}<a href="{{ next.url }}">{{ next.data.title }} →</a>{% endif %}
   </nav>
 </article>

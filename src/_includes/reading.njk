@@ -4,22 +4,20 @@ layout: page.njk
 {{ content | safe }}
 {%- set current = library | currentlyReading %}
 {%- if current.length %}
-<h2 class="section-title">On the nightstand</h2>
-<div class="shelf">
+<h2 class="section">Reading now</h2>
+<ul class="list books">
   {%- for book in current %}
-  <a class="book" href="{{ book.link }}">
-    <span class="book-cover"><img src="{{ book.image }}" alt="{{ book.alt }}" loading="lazy"></span>
-    <b>{{ book.title }}</b><small>{{ book.author }}</small>
-  </a>
+  <li><a href="{{ book.link }}">{{ book.title }}</a> <span class="muted">{{ book.author }}</span></li>
   {%- endfor %}
-</div>
+</ul>
 {%- endif %}
-<h2 class="section-title">Read &amp; recommended</h2>
-<div class="shelf">
+<h2 class="section">Read</h2>
+<div class="covers">
   {%- for book in library | readBooks %}
-  <a class="book" href="{{ book.link }}">
-    <span class="book-cover"><img src="{{ book.image }}" alt="{{ book.alt }}" loading="lazy"></span>
-    <b>{{ book.title }}</b><small>{{ book.author }}</small>
+  <a href="{{ book.link }}" title="{{ book.title }} by {{ book.author }}">
+    <img src="{{ book.image }}" alt="{{ book.alt }}" loading="lazy">
+    <span>{{ book.title }}</span>
+    <span class="muted">{{ book.author }}</span>
   </a>
   {%- endfor %}
 </div>

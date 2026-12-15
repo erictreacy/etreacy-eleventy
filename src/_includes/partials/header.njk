@@ -1,15 +1,8 @@
-<header class="masthead">
-  <a class="wordmark" href="/" aria-label="{{ site.title }}, home">
-    <span class="wordmark-mark" aria-hidden="true">
-      <i class="dot red"></i><i class="dot ochre"></i><i class="dot teal"></i>
-    </span>
-    <span class="wordmark-name">Eric Treacy</span>
-  </a>
+<header class="site-header">
+  <a class="name" href="/">{% include "partials/starburst.njk" %}Eric Treacy</a>
   <nav aria-label="Main">
-    <ul>
-      {%- for item in site.nav %}
-      <li><a href="{{ item.url }}" class="nav-{{ item.color }}"{% if page.url.startsWith(item.url) %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
-      {%- endfor %}
-    </ul>
+    {%- for item in site.nav %}
+    <a href="{{ item.url }}"{% if page.url.startsWith(item.url) %} aria-current="page"{% endif %}>{{ item.label | lower }}</a>
+    {%- endfor %}
   </nav>
 </header>

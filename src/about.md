@@ -38,7 +38,7 @@ I like designing with code and treat this space as a creative outlet. I work acr
 
 ## Colophon
 
-This site is built with [Eleventy](https://www.11ty.dev), with a mid-century nod to Charles and Ray Eames. It is ad-free and doesn't use trackers — no data collection, no analytics. It also runs on sustainable energy.
+This site is built with [Eleventy](https://www.11ty.dev), and kept deliberately simple: one column, system fonts, and a single atomic-age starburst. It is ad-free and doesn't use trackers — no data collection, no analytics. It also runs on sustainable energy.
 
 My writing, photography, and the design of this website are copyrighted. Feel free to ask if you want to reuse anything beyond the bounds of fair use.
 

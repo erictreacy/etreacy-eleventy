@@ -1,9 +1,9 @@
 # etreacy.me
 
 The blog, projects, and internet propensity of Eric Treacy, built with
-[Eleventy](https://www.11ty.dev) and styled after the mid-century modern work of
-Charles and Ray Eames: warm paper, plywood browns, primary-color panels in black
-frames, and geometric type.
+[Eleventy](https://www.11ty.dev). The design is deliberately simple: one narrow
+column, system fonts, plain lists, light and dark modes, and a single atomic-age
+starburst as the only ornament.
 
 ## Run it
 
@@ -32,11 +32,10 @@ npm run build   # writes the site to _site/
 | `src/_data/projects.yaml` | Project cards |
 | `src/_data/site.js` | Site title, nav, contact details |
 | `src/_includes/` | Nunjucks layouts and partials |
-| `src/assets/css/eames.css` | The whole stylesheet (palette in `:root`) |
+| `src/assets/css/style.css` | The whole stylesheet (colors in `:root`) |
 | `static/` | Copied as-is to the site root (images, favicon, `/admin`) |
 
-Fonts (Jost and Libre Baskerville) are self-hosted from npm packages, so the site
-makes no third-party requests. An RSS feed is built at `/feed.xml` and a sitemap at
+It uses system fonts and makes no third-party requests. An RSS feed is built at `/feed.xml` and a sitemap at
 `/sitemap.xml`.
 
 ## Deploy
