@@ -1,0 +1,23 @@
+{
+  "name": "etreacy.me (Eleventy)",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "postCreateCommand": "npm install",
+  "postAttachCommand": {
+    "dev-server": "npm run dev"
+  },
+  "forwardPorts": [8080],
+  "portsAttributes": {
+    "8080": {
+      "label": "Site preview",
+      "onAutoForward": "openPreview"
+    }
+  },
+  "customizations": {
+    "codespaces": {
+      "openFiles": ["README.md", "src/index.md"]
+    },
+    "vscode": {
+      "extensions": ["ronnidc.nunjucks", "esbenp.prettier-vscode"]
+    }
+  }
+}

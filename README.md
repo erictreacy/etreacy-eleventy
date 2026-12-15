@@ -7,6 +7,11 @@ frames, and geometric type.
 
 ## Run it
 
+**In a GitHub Codespace:** on GitHub, click Code → Codespaces → Create codespace on main.
+It installs everything and starts the dev server; the site opens in a preview tab on port 8080.
+
+**Locally:**
+
 Requires Node 20 or newer.
 
 ```bash
