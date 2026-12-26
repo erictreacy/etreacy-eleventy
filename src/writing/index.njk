@@ -3,25 +3,16 @@ title: Writing
 description: Essays, notes, and extemporaneous output
 layout: page.njk
 permalink: /writing/
+wide: true
 eleventyExcludeFromCollections: true
 ---
-<input id="post-search" class="search" type="search" placeholder="Search" aria-label="Search posts" autocomplete="off">
-{%- set lastYear = "" %}
-<div id="posts">
-{%- for post in collections.writing %}
-  {%- set y = post.date | year %}
-  {%- if y != lastYear %}
-  {%- if lastYear != "" %}</ul></section>{% endif %}
-  <section class="year-group"><h2 class="year">{{ y }}</h2><ul class="list">
-  {%- set lastYear = y %}
-  {%- endif %}
-    <li data-search="{{ (post.data.title ~ ' ' ~ (post.content | plain)) | lower }}">
-      <a href="{{ post.url }}">{{ post.data.title }}</a>
-      <time datetime="{{ post.date | isoDate }}">{{ post.date | longDate | replace(", " ~ y, "") }}</time>
-      <p class="snippet" hidden></p>
-    </li>
+{%- for group in collections.writing | byYear %}
+<section class="row">
+  <h2>{{ group.year }}</h2>
+  <ul class="list">
+    {%- for post in group.items %}
+    <li><a href="{{ post.url }}">{{ post.data.title }}</a></li>
+    {%- endfor %}
+  </ul>
+</section>
 {%- endfor %}
-{%- if lastYear != "" %}</ul></section>{% endif %}
-</div>
-<p class="no-results muted" hidden>Nothing found.</p>
-<script src="/assets/js/search.js" defer></script>

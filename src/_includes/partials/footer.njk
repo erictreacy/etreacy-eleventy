@@ -1,4 +1,9 @@
 <footer class="site-footer">
-  <p>Written and built by Eric Treacy in {{ site.location }}. No tracking, no analytics.
-  <a href="mailto:{{ site.email }}">E-mail</a> · <a href="/feed.xml">RSS</a> · {{ "now" | year }}</p>
+  <p><a href="mailto:{{ site.email }}">Email</a> · <a href="/feed.xml">RSS</a> · No tracking, no analytics.</p>
+  <div class="theme" role="group" aria-label="Color theme" hidden>
+    <button type="button" data-set="system">System</button>
+    <button type="button" data-set="light">Light</button>
+    <button type="button" data-set="dark">Dark</button>
+  </div>
 </footer>
+<script src="/assets/js/theme.js?v={{ "src/assets/js/theme.js" | fileHash }}" defer></script>

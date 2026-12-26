@@ -1,23 +1,18 @@
 ---
 layout: page.njk
+wide: true
 ---
-{{ content | safe }}
+<div class="prose">{{ content | safe }}</div>
+{%- macro books(label, items) %}
+<section class="row">
+  <h2>{{ label }}</h2>
+  <ul class="list">
+    {%- for book in items %}
+    <li><a href="{{ book.link }}">{{ book.title }}</a> <span class="muted">{{ book.author }}</span></li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endmacro %}
 {%- set current = library | currentlyReading %}
-{%- if current.length %}
-<h2 class="section">Reading now</h2>
-<ul class="list books">
-  {%- for book in current %}
-  <li><a href="{{ book.link }}">{{ book.title }}</a> <span class="muted">{{ book.author }}</span></li>
-  {%- endfor %}
-</ul>
-{%- endif %}
-<h2 class="section">Read</h2>
-<div class="covers">
-  {%- for book in library | readBooks %}
-  <a href="{{ book.link }}" title="{{ book.title }} by {{ book.author }}">
-    <img src="{{ book.image }}" alt="{{ book.alt }}" loading="lazy">
-    <span>{{ book.title }}</span>
-    <span class="muted">{{ book.author }}</span>
-  </a>
-  {%- endfor %}
-</div>
+{%- if current.length %}{{ books("Now", current) }}{% endif %}
+{%- for group in library | readBooks | byYear %}{{ books(group.year, group.items) }}{% endfor %}

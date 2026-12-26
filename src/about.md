@@ -34,11 +34,13 @@ I also have a handful of [publications](/writing/2019/06/publications/) I've con
 
 Outside of work, I spend my time with my kids and friends, mostly outdoors — climbing, running, or just being in the woods. I keep a [log of books](/reading/) I've enjoyed and don't bother posting the ones I didn't.
 
+I enjoy taking [photos](/photos/), [music](https://open.spotify.com/user/1262126981), and playing [outdoors](https://www.mountainproject.com/user/200442466/eric-treacy).
+
 I like designing with code and treat this space as a creative outlet. I work across the web stack — HTML, CSS, JavaScript, React, Ruby on Rails, ASP.NET, and whatever else gets me where I need to go. Always learning.
 
 ## Colophon
 
-This site is built with [Eleventy](https://www.11ty.dev), and kept deliberately simple: one column, system fonts, and a single atomic-age starburst. It is ad-free and doesn't use trackers — no data collection, no analytics. It also runs on sustainable energy.
+This site is built with [Eleventy](https://www.11ty.dev), and kept deliberately simple: one column, system fonts, and a single starburst. It is ad-free and doesn't use trackers — no data collection, no analytics. It also runs on sustainable energy.
 
 My writing, photography, and the design of this website are copyrighted. Feel free to ask if you want to reuse anything beyond the bounds of fair use.
 

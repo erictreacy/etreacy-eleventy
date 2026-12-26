@@ -1,9 +1,8 @@
 # etreacy.me
 
 The blog, projects, and internet propensity of Eric Treacy, built with
-[Eleventy](https://www.11ty.dev). The design is deliberately simple: one narrow
-column, system fonts, plain lists, light and dark modes, and a single atomic-age
-starburst as the only ornament.
+[Eleventy](https://www.11ty.dev). The design is deliberately simple: one column,
+system fonts, years in the margin, light and dark modes (system by default, with a footer switch), and one small starburst.
 
 ## Run it
 
@@ -28,8 +27,8 @@ npm run build   # writes the site to _site/
 | `src/about.md`, `src/projects.md`, `src/reading.md`, `src/photos.md` | Section pages |
 | `src/writing/*.md` | Posts. URLs are `/writing/YYYY/MM/slugified-title/`; `draft: true` hides a post |
 | `src/_data/library.yaml` | Reading list (`status: read` or `reading`) |
-| `src/_data/photos.yaml` | Photo gallery |
-| `src/_data/projects.yaml` | Project cards |
+| `src/_data/photos.yaml` | Photo gallery (the one marked `featured: true` is on the home page) |
+| `src/_data/projects.yaml` | Project list |
 | `src/_data/site.js` | Site title, nav, contact details |
 | `src/_includes/` | Nunjucks layouts and partials |
 | `src/assets/css/style.css` | The whole stylesheet (colors in `:root`) |

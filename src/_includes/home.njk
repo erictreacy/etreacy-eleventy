@@ -1,22 +1,39 @@
 ---
 layout: base.njk
 ---
-<div class="prose intro">
-  {{ content | safe }}
+<h1 class="sr-only">{{ site.title }}</h1>
+<div class="intro">{{ content | safe }}</div>
+{%- set photo = photos | featured %}
+{%- set current = library | currentlyReading %}
+<div class="home">
+  <section class="row">
+    <h2>Writing</h2>
+    <ul class="list">
+      {%- for post in collections.writing | head(5) %}
+      <li><a href="{{ post.url }}">{{ post.data.title }}</a></li>
+      {%- endfor %}
+      <li><a class="more" href="/writing/">All writing</a></li>
+    </ul>
+  </section>
+  <section class="row">
+    <h2>Projects</h2>
+    <ul class="list">
+      {%- for p in projects | head(4) %}
+      <li><a href="{{ p.url }}">{{ p.title }}</a></li>
+      {%- endfor %}
+      <li><a class="more" href="/projects/">All projects</a></li>
+    </ul>
+  </section>
+  {%- if current.length %}
+  <section class="row">
+    <h2>Reading</h2>
+    <p><a href="{{ current[0].link }}">{{ current[0].title }}</a> <span class="muted">{{ current[0].author }}</span></p>
+  </section>
+  {%- endif %}
 </div>
-
-<h2 class="section">Writing</h2>
-<ul class="list">
-  {%- for post in collections.writing | head(6) %}
-  <li><a href="{{ post.url }}">{{ post.data.title }}</a> <time datetime="{{ post.date | isoDate }}">{{ post.date | year }}</time></li>
-  {%- endfor %}
-</ul>
-<p><a href="/writing/">All writing →</a></p>
-
-<h2 class="section">Projects</h2>
-<ul class="list">
-  {%- for p in projects | head(4) %}
-  <li><a href="{{ p.url }}">{{ p.title }}</a> <span class="muted">{{ p.kind | lower }}</span></li>
-  {%- endfor %}
-</ul>
-<p><a href="/projects/">All projects →</a></p>
+{%- if photo %}
+<figure class="feature">
+  <a href="/photos/"><img src="{{ photo.url }}" alt="{{ photo.alt }}"></a>
+  <figcaption>{{ photo.caption }}</figcaption>
+</figure>
+{%- endif %}

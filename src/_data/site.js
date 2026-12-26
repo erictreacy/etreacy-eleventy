@@ -10,10 +10,10 @@ export default {
     "Marquette", "Michigan", "science", "philosophy", "blog", "library", "projects",
   ],
   nav: [
-    { label: "Writing", url: "/writing/", color: "red" },
-    { label: "Projects", url: "/projects/", color: "ochre" },
-    { label: "Reading", url: "/reading/", color: "teal" },
-    { label: "Photos", url: "/photos/", color: "olive" },
-    { label: "About", url: "/about/", color: "walnut" },
+    { label: "Writing", url: "/writing/" },
+    { label: "Projects", url: "/projects/" },
+    { label: "Reading", url: "/reading/" },
+    { label: "Photos", url: "/photos/" },
+    { label: "About", url: "/about/" },
   ],
 };

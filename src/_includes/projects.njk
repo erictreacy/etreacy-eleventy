@@ -1,10 +1,11 @@
 ---
 layout: page.njk
+wide: true
 ---
-{{ content | safe }}
+<div class="prose">{{ content | safe }}</div>
 <dl class="projects">
   {%- for p in projects %}
-  <dt><a href="{{ p.url }}">{{ p.title }}</a> <span class="muted">{{ p.kind | lower }}</span></dt>
+  <dt><a href="{{ p.url }}">{{ p.title }}</a> <span class="muted">{{ p.kind }}</span></dt>
   <dd>{{ p.body | safe }}{% if p.source %} <a href="{{ p.source }}">Source</a>.{% endif %}</dd>
   {%- endfor %}
 </dl>

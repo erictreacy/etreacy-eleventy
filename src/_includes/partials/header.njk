@@ -2,7 +2,7 @@
   <a class="name" href="/">{% include "partials/starburst.njk" %}Eric Treacy</a>
   <nav aria-label="Main">
     {%- for item in site.nav %}
-    <a href="{{ item.url }}"{% if page.url.startsWith(item.url) %} aria-current="page"{% endif %}>{{ item.label | lower }}</a>
+    <a href="{{ item.url }}"{% if page.url and page.url.startsWith(item.url) %} aria-current="{{ 'page' if page.url == item.url else 'true' }}"{% endif %}>{{ item.label }}</a>
     {%- endfor %}
   </nav>
 </header>

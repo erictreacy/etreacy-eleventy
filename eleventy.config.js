@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import yaml from "js-yaml";
 import { feedPlugin } from "@11ty/eleventy-plugin-rss";
 
@@ -27,8 +29,20 @@ export default function (eleventyConfig) {
   );
   eleventyConfig.addFilter("currentlyReading", (books = []) => books.filter((b) => b.status === "reading"));
   eleventyConfig.addFilter("head", (arr = [], n) => arr.slice(0, n));
-  eleventyConfig.addFilter("plain",(html = "") =>
-    String(html).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim()
+  // [{ year, items }], keeping the incoming order
+  eleventyConfig.addFilter("byYear", (items = []) => {
+    const groups = [];
+    for (const item of items) {
+      const year = new Date(item.date_read || item.date).getUTCFullYear();
+      if (groups.at(-1)?.year !== year) groups.push({ year, items: [] });
+      groups.at(-1).items.push(item);
+    }
+    return groups;
+  });
+  eleventyConfig.addFilter("featured", (photos = []) => photos.find((p) => p.featured));
+  // Changes the stylesheet URL when the file changes, since CSS is cached for a year
+  eleventyConfig.addFilter("fileHash", (path) =>
+    createHash("sha256").update(readFileSync(path)).digest("hex").slice(0, 8)
   );
 
   // RSS feed for writing (same /feed.xml path the Jekyll site used)

@@ -3,14 +3,8 @@ layout: base.njk
 ---
 <article>
   <h1>{{ title }}</h1>
-  <p class="meta"><time datetime="{{ page.date | isoDate }}">{{ page.date | longDate }}</time></p>
   <div class="prose">
     {{ content | safe }}
   </div>
-  {%- set prev = collections.writing | getNextCollectionItem(page) %}
-  {%- set next = collections.writing | getPreviousCollectionItem(page) %}
-  <nav class="pager" aria-label="More writing">
-    {% if prev %}<a href="{{ prev.url }}">← {{ prev.data.title }}</a>{% else %}<span></span>{% endif %}
-    {% if next %}<a href="{{ next.url }}">{{ next.data.title }} →</a>{% endif %}
-  </nav>
+  <p class="meta"><time datetime="{{ page.date | isoDate }}">{{ page.date | longDate }}</time></p>
 </article>
